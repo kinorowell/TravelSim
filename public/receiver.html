@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TravelSim 接收端</title>
+<style>body{font:16px system-ui;margin:6vh auto;max-width:560px;padding:16px;color:#143252}input,button,pre{font:inherit;padding:10px;border:1px solid #cadbea;border-radius:10px}button{background:#0366da;color:white}pre{font:14px/1.6 monospace;white-space:pre-wrap;background:#eef6ff}</style>
+<h2>TravelSim · 独立接收端</h2>
+<input placeholder="输入配对码"><button>连接</button> <button>断开</button><p>未连接</p><pre>无模拟位置</pre>
+<script type="module">
+import {TravelSim} from './sdk.js'
+const [start,stop]=document.querySelectorAll('button'),field=document.querySelector('input'),out=document.querySelector('pre'),status=document.querySelector('p')
+const client=new TravelSim((location.protocol==='https:'?'wss':'ws')+'://'+location.host+'/ws')
+client.watchPosition(p=>{status.textContent='模拟位置 · '+(p.running?'运行中':'已暂停');out.textContent=JSON.stringify(p,null,2)})
+client.addEventListener('disconnect',e=>{status.textContent=e.detail===4001?'配对码无效或已过期':'已断开';out.textContent='无模拟位置'})
+start.onclick=()=>{client.code=field.value.trim();client.connect()}
+stop.onclick=()=>client.disconnect()
+if(location.hash){field.value=location.hash.slice(1);history.replaceState(null,'',location.pathname);start.click()}
+</script></html>

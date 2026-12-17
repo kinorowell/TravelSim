@@ -1,0 +1,13 @@
+.venv/
+node_modules/
+web/
+dist/
+build/
+*.spec
+__pycache__/
+config.json
+.env*
+test-results/
+*.log
+history/
+

@@ -1,0 +1,35 @@
+*{box-sizing:border-box}body,h2,h3{margin:0}.shell{--bg:#fff;--fg:#183049;--muted:#61758c;--line:#e1e8ef;--accent:#1764ed;--soft:#edf4ff;background:var(--bg);color:var(--fg);font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;height:100dvh;display:flex;flex-direction:column;font-variant-numeric:tabular-nums}
+.dark{--bg:#162234;--fg:#e3efff;--muted:#a1b6d0;--line:#324156;--accent:#629cff;--soft:#243858;color-scheme:dark}
+.dark .leaflet-tile-pane,.dark .leaflet-overlay-pane{filter:brightness(.66) saturate(1.35)}.dark #map{background:#444f60}
+header,footer,main,.row,strong,button{display:flex;align-items:center;gap:9px}
+header,footer{padding:12px 22px;gap:16px;z-index:2}
+header{border-bottom:1px solid var(--line)}strong{font-size:21px;letter-spacing:-.7px;margin-right:12px}strong svg{background:#1669f4;color:white;padding:7px;width:35px;height:35px;border-radius:11px}
+b{font-size:12px;padding:5px 12px;border-radius:20px;color:var(--muted);background:var(--soft)}b.live{background:#c9f6e8;color:#086859}time{font:600 16px Consolas}
+button,select,input{background:var(--bg);color:inherit;font:inherit;border:1px solid var(--line);border-radius:9px;padding:8px 10px;min-width:0;cursor:pointer}
+button{justify-content:center;white-space:nowrap;gap:6px;font-weight:500}button:hover,.active{background:var(--soft);color:var(--accent)}button:disabled{opacity:.45;cursor:default}button svg{width:17px;height:17px}input{cursor:text;outline-color:var(--accent)}input[type=number]{width:85px}
+.space{flex:1;min-width:0}main{flex:1;min-height:0;align-items:stretch;gap:0;position:relative}
+aside{width:310px;padding:15px 18px;overflow:auto;border-right:1px solid var(--line);z-index:1;background:var(--bg)}.right{width:340px;border-left:1px solid var(--line)}
+.row{margin-bottom:10px}.row>*:is(select,button){flex:auto}h3{margin:14px 0 10px;font-size:14px;border-top:1px solid var(--line);padding-top:11px}h2{font-size:18px}small,p{font-weight:400;color:var(--muted);font-size:12px}small{float:right}p{line-height:1.8}
+.primary{background:#1764ed;border-color:transparent;color:white}.primary:hover{color:white;background:#1256ce}.wide{width:100%;padding:10px;margin:6px 0}
+.waypoints{max-height:28vh;overflow:auto;margin-bottom:14px}.waypoints .row{gap:4px;margin:5px 0}.waypoints button,header button,.float button{border:0;padding:6px}.waypoints input{width:54px;padding:5px}.name{overflow:hidden;justify-content:start;font-size:13px}.row>button[title="搜索"],.waypoints .row>button:last-child{flex:0;color:var(--muted)}
+em,.pin{background:#1764ed;border-radius:50%;font:600 11px/22px system-ui;text-align:center;color:white;min-width:22px;font-style:normal}.pin{border:2px solid white;line-height:20px;box-shadow:0 1px 6px #29487150}.end{background:#f37542}
+section{position:relative;flex:1;min-width:0;isolation:isolate;overflow:hidden}
+#map{position:absolute;inset:0;z-index:0;background-color:#eaf0f4;background-image:linear-gradient(#8aa4bf22 1px,transparent 1px),linear-gradient(90deg,#8aa4bf22 1px,transparent 1px);background-size:48px 48px}
+.place{text-align:center;color:#5a7488;text-shadow:0 0 3px white;font-size:13px;pointer-events:none}
+.dot{display:grid;place-items:center;background:#1764ed;border:3px solid white;border-radius:50%;box-shadow:0 0 0 11px #1764ed26,0 2px 7px #25375066}.dot i{display:block;background:white;width:17px;height:18px;clip-path:polygon(50% 0,100% 100%,50% 76%,0 100%)}
+.float,.joy,.toast{position:absolute;box-shadow:0 3px 16px #22354c21;border-radius:12px;padding:5px;background:var(--bg)}
+.tools{display:flex;top:18px;left:18px}.tools button{padding:7px 15px}.zoom{top:18px;right:18px}.zoom button{padding:10px}.caption,.stats{font:12px/1.7 Consolas,system-ui;padding:7px 13px;bottom:24px;opacity:.94}.caption{left:18px}.stats{right:18px;text-align:right}
+.joy{right:40px;bottom:96px;width:130px;height:130px;background:#ffffffa6;touch-action:none;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;cursor:grab;user-select:none}
+.joy:before{content:"";position:absolute;inset:9px;border:2px dashed #7491b365;border-radius:50%}.joy span{background:#246ce7;width:44px;height:44px;border:3px solid white;border-radius:50%;box-shadow:0 3px 9px #273b5b44}
+footer{border-top:1px solid var(--line);padding:16px 26px;font-size:13px}footer .row{margin:0}progress{width:100%;height:10px;accent-color:#1764ed}.round{border-radius:50%;padding:14px}
+.toast{bottom:100px;left:50%;transform:translateX(-50%);padding:15px;color:#cf5535;z-index:5}
+pre,code{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);padding:10px;display:block;font-size:12px}img:not(.leaflet-tile){background:white;display:block;margin:auto;width:180px}a{color:var(--accent);display:block;margin:14px 0}
+@media(max-width:1050px){.right{position:absolute;right:0;height:100%}header,footer{gap:6px;padding:8px}footer span{display:none}}
+@media(max-width:760px){aside{position:absolute;left:0;height:100%;max-width:95%}.right{left:auto}header{flex-wrap:wrap}time{order:5;font-size:14px}strong{font-size:16px;margin:0}header button{padding:6px}.caption{bottom:78px}.joy{bottom:135px}footer .row{font-size:10px;flex-wrap:wrap}.stats{bottom:22px}.round{padding:9px}}
+
+button svg{flex-shrink:0}.row>button[title="搜索"],.waypoints .row>button:last-child{flex:0 0 auto}.waypoints .row>.name{flex:1}.waypoints input{flex-shrink:0} .waypoints em{flex-shrink:0}
+.leaflet-control-attribution a{display:inline;margin:0;color:#12639a}
+.caption select{padding:4px;font-size:12px;border:0}.caption{padding:4px 9px}
+.map-status{left:18px;bottom:70px;padding:8px 12px;font-size:12px;max-width:calc(100% - 36px);display:flex;align-items:center;gap:6px}
+.map-status button{padding:3px 8px}
+@media(max-width:760px){.map-status{top:76px;bottom:auto}}
